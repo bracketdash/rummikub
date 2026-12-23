@@ -1,0 +1,11 @@
+{
+  "name": "rummikub",
+  "private": true,
+  "description": "Enter your Rummikub rack and the sets on the table to see how to play as many of your tiles as you can.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.2"
+  }
+}

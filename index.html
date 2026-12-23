@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rummikub Helper</title>
+    <meta name="description" content="Enter your Rummikub rack and the sets on the table to see how to play as many of your tiles as you can." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
+    <meta name="theme-color" content="#28343f" />
+  </head>
+  <body>
+    <main class="ps-app">
+      <header class="ps-header">
+        <h1>Rummikub Helper</h1>
+        <div class="ps-header__tools">
+          <ps-help>
+            <h2>How to play Rummikub</h2>
+            <p>Rummikub is a tile game for two to four players. Everyone lays sets of numbered tiles on the table, and can take apart what's there to fit more in.</p>
+            <h3>The tiles</h3>
+            <p>There are two of each number from 1 to 13 in red, blue, orange and black, and two jokers. Each player starts with 14.</p>
+            <h3>The sets</h3>
+            <ul>
+              <li>A <b>group</b> is three or four tiles of the same number, each a different color.</li>
+              <li>A <b>run</b> is three or more numbers in a row, all the same color. It can't go from 13 back to 1.</li>
+              <li>A joker stands in for any tile.</li>
+            </ul>
+            <h3>A turn</h3>
+            <ol>
+              <li>Your first move has to be worth 30 points or more, using only tiles from your rack. Each tile is worth its number, and a joker the number it stands for.</li>
+              <li>After that, play one or more tiles. You can add to the sets on the table, split them and swap tiles around, as long as every set is a good one when you're done.</li>
+              <li>If you can't play, or don't want to, take a tile from the pool.</li>
+            </ol>
+            <h3>The goal</h3>
+            <p>Play your last tile first. Everyone else loses the points left on their rack, and a joker costs 30.</p>
+            <h3>Using a joker from the table</h3>
+            <p>Many groups only let you move a joker if you put the tile it stands for in its place. This helper moves jokers as freely as other tiles, so check any move that takes one apart.</p>
+          </ps-help>
+          <ps-theme-toggle></ps-theme-toggle>
+        </div>
+      </header>
+      <div class="ps-container ps-panes">
+        <div class="ps-pane">
+          <p class="ps-lead lead">Tap in your rack and the table to see your best move.</p>
+          <div class="ps-segmented ps-segmented--block" id="modes" role="radiogroup" aria-label="Where tiles go">
+            <button type="button" role="radio" data-mode="rack">My rack</button>
+            <button type="button" role="radio" data-mode="table">The table</button>
+          </div>
+          <div class="keys" id="keys" role="group" aria-label="Tiles to add"></div>
+          <div class="tools">
+            <button type="button" class="key-joker" id="joker">Joker</button>
+            <button type="button" id="new-set">New set</button>
+            <button type="button" id="undo">Undo</button>
+          </div>
+
+          <h2 class="ps-label">My rack <span class="count" id="rack-count"></span></h2>
+          <div class="tray rack" id="rack" role="group" aria-label="My rack"></div>
+          <h2 class="ps-label">The table <span class="count" id="table-count"></span></h2>
+          <div class="sets" id="table"></div>
+          <p class="ps-hint" id="hint"></p>
+
+          <div class="ps-options first">
+            <label>My first move (30 points) <span class="ps-switch"><input type="checkbox" id="first" /></span></label>
+          </div>
+          <p class="ps-hint legend">See how it works with an <button type="button" class="ps-btn--link" id="example">example game</button>, or <button type="button" class="ps-btn--link" id="clear">start a new one</button>.</p>
+        </div>
+
+        <div class="ps-pane">
+          <h2 class="ps-label">Your best move</h2>
+          <p class="ps-status is-quiet" id="status" aria-live="polite"></p>
+          <div id="move" hidden>
+            <p class="ps-hint" id="move-hint">Your tiles are outlined.</p>
+            <div class="moves" id="moves"></div>
+            <button type="button" class="ps-btn--primary ps-btn--block" id="play">I played it</button>
+            <p class="ps-hint legend">That updates your rack and the table here.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
+    <script src="solver.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

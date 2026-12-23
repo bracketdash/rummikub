@@ -1,0 +1,161 @@
+/* Rummikub Helper: only what's particular to this app.
+   The frame, controls and colors come from Playset (playset.css). */
+
+.lead { margin-bottom: var(--ps-space-3); }
+
+/* ---------- tiles ----------
+   Cream in both themes, like the real ones, so their four colors are fixed too. Each
+   color also has its own mark, for anyone who can't tell them apart. */
+
+.t {
+  --edge: var(--ps-wood-edge);
+  align-items: center;
+  background: var(--ps-wood);
+  border: 1px solid var(--edge);
+  border-radius: var(--ps-radius-sm);
+  box-shadow: none;
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  font-family: var(--ps-font);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  gap: 2px;
+  height: 40px;
+  justify-content: center;
+  line-height: 1;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  width: 30px;
+}
+
+.t.red { color: #b3261e; }
+.t.blue { color: #1d56a0; }
+.t.orange { color: #954600; }
+.t.black { color: #22262b; }
+.t.joker { color: #6d3f8f; }
+
+.t svg {
+  display: block;
+  fill: currentColor;
+  height: 8px;
+  width: 8px;
+}
+
+.t.joker svg {
+  height: 18px;
+  width: 18px;
+}
+
+button.t { cursor: pointer; }
+
+@media (hover: hover) {
+  button.t:not(:disabled):hover {
+    background: var(--ps-wood);
+    border-color: currentColor;
+  }
+}
+
+button.t:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+/* The tiles to add: a row for each color. */
+.keys {
+  display: grid;
+  gap: 4px 2px;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  margin: var(--ps-space-3) 0 var(--ps-space-2);
+}
+
+.keys .t {
+  font-size: 15px;
+  height: 38px;
+  width: 100%;
+}
+
+.keys .t:disabled {
+  background: var(--ps-surface-3);
+  border-color: transparent;
+  color: var(--ps-faint);
+  cursor: default;
+}
+
+.tools {
+  display: grid;
+  gap: var(--ps-space-2);
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---------- the rack and the table ---------- */
+
+.count {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tray {
+  background: var(--ps-surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--ps-radius);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 6px;
+}
+
+.rack { min-height: 54px; }
+
+.sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-2);
+}
+
+.sets:empty { display: none; }
+
+.sets .tray.is-current { border-color: var(--ps-accent); }
+
+.sets .tray.is-short {
+  background: var(--ps-danger-soft);
+  border-style: dashed;
+}
+
+.empty {
+  align-self: center;
+  color: var(--ps-muted);
+  margin: 0 var(--ps-space-1);
+}
+
+.first { margin-top: var(--ps-space-4); }
+
+.legend {
+  margin: var(--ps-space-3) 0;
+  text-align: center;
+}
+
+/* ---------- the move ---------- */
+
+.moves { margin: var(--ps-space-3) 0; }
+
+.moves h3 {
+  color: var(--ps-text);
+  font-size: var(--ps-text-md);
+  margin: var(--ps-space-4) 0 var(--ps-space-2);
+}
+
+.t.is-mine {
+  border-color: var(--ps-accent);
+  box-shadow: 0 0 0 2px var(--ps-accent);
+}
+
+.moves .tray { gap: 5px; }
+
+@media (min-width: 960px) {
+  .ps-pane > .ps-label:first-child { margin-top: 0; }
+}
