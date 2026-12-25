@@ -8,7 +8,7 @@
     <link rel="icon" href="https://bracketdash.github.io/hatchlings/images/egg.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
     <link rel="stylesheet" href="https://bracketdash.github.io/hatchlings/plugs.css" />
-    <link rel="stylesheet" href="styles.css?v=2f8bad81" />
+    <link rel="stylesheet" href="styles.css?v=18f4b739" />
     <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
     <meta name="theme-color" content="#28343f" />
   </head>
@@ -58,8 +58,9 @@
             <button type="button" id="new-set">New set</button>
             <button type="button" id="undo">Undo</button>
           </div>
+          <button type="button" class="ps-btn--block" id="done">Done adding tiles</button>
 
-          <h2 class="ps-label">My rack <span class="count" id="rack-count"></span></h2>
+          <h2 class="ps-label" id="rack-title">My rack <span class="count" id="rack-count"></span></h2>
           <div class="tray rack" id="rack" role="group" aria-label="My rack"></div>
           <h2 class="ps-label">The table <span class="count" id="table-count"></span></h2>
           <div class="sets" id="table"></div>
@@ -72,13 +73,15 @@
         </div>
 
         <div class="ps-pane">
-          <h2 class="ps-label">Your best move</h2>
-          <p class="ps-status is-quiet" id="status" aria-live="polite"></p>
-          <div id="move" hidden>
-            <p class="ps-hint" id="move-hint">Your tiles are outlined.</p>
-            <div class="moves" id="moves"></div>
-            <button type="button" class="ps-btn--primary ps-btn--block" id="play">I played it</button>
-            <p class="ps-hint legend">That updates your rack and the table here.</p>
+          <div id="best">
+            <h2 class="ps-label">Your best move</h2>
+            <p class="ps-status is-quiet" id="status" aria-live="polite"></p>
+            <div id="move" hidden>
+              <p class="ps-hint" id="move-hint">Your tiles are outlined.</p>
+              <div class="moves" id="moves"></div>
+              <button type="button" class="ps-btn--primary ps-btn--block" id="play">I played it</button>
+              <p class="ps-hint legend">That updates your rack and the table here.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -100,6 +103,6 @@
     <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
     <script src="solver.js?v=bdcf29d1"></script>
-    <script src="app.js?v=daa581c0"></script>
+    <script src="app.js?v=504aedf3"></script>
   </body>
 </html>

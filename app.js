@@ -37,9 +37,10 @@
   let mode = saved.mode === "table" ? "table" : "rack";
   let current = -1;  // the set on the table that tiles go to, or -1 for a new one
   let move = null;   // the best move for the state showing
+  let folded = !!saved.folded; // on a phone: the tiles to add are put away, and the move is at the top
   let pending = 0;   // so a move for a state since changed is never shown
 
-  const save = () => Playset.store.write(STORAGE_KEY, { state, mode, history: history.list }, { shrink: () => history.halve() });
+  const save = () => Playset.store.write(STORAGE_KEY, { state, mode, folded, history: history.list }, { shrink: () => history.halve() });
 
   function change(next) {
     history.push(state);
@@ -111,10 +112,35 @@
     $("move-hint").textContent = "Your tiles are outlined." + (same ? ` ${same === 1 ? "One set on the table stays" : `The other ${same} sets on the table stay`} as ${same === 1 ? "it is" : "they are"}.` : "");
   }
 
+  /* On a phone the tiles to add take up most of the screen, so once they're in they fold away,
+     and the move comes up over the rack. A wide screen has room for it all. */
+  const wide = window.matchMedia("(min-width: 960px)");
+  const home = $("best").parentNode;
+  function fold(on) {
+    folded = on;
+    place();
+    save();
+  }
+  function place() {
+    const up = folded && !wide.matches;
+    document.body.classList.toggle("is-folded", up);
+    $("done").hidden = !state.rack.length;
+    if (up) $("rack-title").before($("best"));
+    else if ($("best").parentNode !== home) home.append($("best"));
+  }
+  wide.addEventListener("change", place);
+  $("done").addEventListener("click", () => {
+    fold(true);
+    modesEl.querySelector('[aria-checked="true"]').focus({ preventScroll: true });
+    $("best").scrollIntoView({ block: "nearest" });
+  });
+
   /** Redraw, save, and find the move for what's there now. */
   function update() {
     if (current >= state.table.length) current = -1;
+    if (!state.rack.length) folded = false;
     draw();
+    place();
     save();
     const mine = ++pending;
     move = null;
@@ -169,7 +195,7 @@
     mode = next;
     current = -1;
     draw();
-    save();
+    fold(false);
   }
   modesEl.addEventListener("click", (e) => {
     const b = e.target.closest("[data-mode]");
@@ -204,7 +230,7 @@
       mode = "table";
       current = k;
       draw();
-      save();
+      fold(false);
     } else if (b) {
       const table = state.table.slice();
       const left = table[k].filter((_, x) => x !== i);
@@ -231,6 +257,7 @@
   $("play").addEventListener("click", () => {
     if (!move || !move.played) return;
     current = -1;
+    folded = false;
     mode = "table"; // next come the other players' moves
     change({ rack: move.left, table: move.sets.map((s) => s.tiles), first: false });
     modesEl.querySelector('[aria-checked="true"]').focus();
@@ -238,6 +265,7 @@
 
   $("example").addEventListener("click", () => {
     current = -1;
+    folded = true;
     change({ ...S.example(), first: false });
   });
   $("clear").addEventListener("click", () => {

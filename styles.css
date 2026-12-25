@@ -159,3 +159,12 @@ button.t:focus-visible {
 @media (min-width: 960px) {
   .ps-pane > .ps-label:first-child { margin-top: 0; }
 }
+
+#done { display: none; }
+
+/* On a phone the tiles to add fold away once they're in, and the move comes up in their place. */
+@media (max-width: 959px) {
+  #done:not([hidden]) { display: flex; margin-top: var(--ps-space-2); }
+  .is-folded :is(.keys, #joker, #new-set, #done) { display: none !important; }
+  .is-folded .tools { display: flex; justify-content: center; margin-top: var(--ps-space-2); }
+}

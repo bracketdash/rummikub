@@ -5,7 +5,7 @@ Finds the move that gets the most tiles off your Rummikub rack, however much of 
 1. Go here: https://bracketdash.github.io/rummikub/
 2. With **My rack** chosen, tap each tile you have. Tap one on your rack to take it off again.
 3. Choose **The table** and tap in the sets that are out, one at a time and each in order. A tile that doesn't fit the set you're building starts the next one; **New set** starts one sooner. Tap a set to change it later.
-4. Your best move appears as you go: new sets to put down, sets to add to, and any part of the table to rearrange, with your own tiles outlined.
+4. Your best move appears as you go: new sets to put down, sets to add to, and any part of the table to rearrange, with your own tiles outlined. On a phone, tap **Done adding tiles** to put the tiles away and bring the move to the top; **My rack** or **The table** brings them back.
 5. Tap **I played it** and your rack and the table are updated. Then add the other players' moves, or the tile you drew.
 
 Leave **My first move** on until you've put down your first 30 points. Until then only your rack counts, as in the rules. **Undo** takes back any change, and the game is saved in your browser. The **example game** link deals a made-up one to try.
