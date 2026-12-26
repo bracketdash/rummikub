@@ -168,3 +168,10 @@ button.t:focus-visible {
   .is-folded :is(.keys, #joker, #new-set, #done) { display: none !important; }
   .is-folded .tools { display: flex; justify-content: center; margin-top: var(--ps-space-2); }
 }
+
+/* ---------- staying put ---------- */
+
+/* A full rack's height from the start, so what's under it stays put. */
+@media (min-width: 960px) {
+  .rack { align-content: flex-start; min-height: 108px; }
+}
